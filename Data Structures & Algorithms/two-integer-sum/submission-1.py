@@ -1,9 +1,9 @@
 class Solution:
     def twoSum(self, nums: List[int], target: int) -> List[int]:
-        visited= {}
+        prevMap = defaultdict(int)
 
-        for i, value in enumerate(nums):
-            difference = target - value
-            if difference in visited:
-                return [visited[difference], i]
-            visited[value] = i
+        for i, n in enumerate(nums):
+            diff = target - n
+            if diff in prevMap:
+                return [prevMap[diff], i]
+            prevMap[n] = i
